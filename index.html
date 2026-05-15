@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>11-Sinf English Test</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#141e30,#243b55);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:900px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    border-radius:25px;
+    padding:30px;
+    color:white;
+    box-shadow:0 10px 40px rgba(0,0,0,0.4);
+}
+
+.title{
+    text-align:center;
+    font-size:38px;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#ccc;
+    margin-bottom:30px;
+}
+
+.question{
+    background:rgba(255,255,255,0.08);
+    padding:20px;
+    border-radius:18px;
+    margin-bottom:20px;
+    transition:0.3s;
+}
+
+.question:hover{
+    transform:translateY(-3px);
+}
+
+.question h3{
+    margin-bottom:15px;
+    line-height:1.5;
+}
+
+.option{
+    display:block;
+    background:white;
+    color:#222;
+    padding:12px;
+    border-radius:12px;
+    margin:10px 0;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:600;
+}
+
+.option:hover{
+    background:#00d4ff;
+    color:white;
+}
+
+.option input{
+    margin-right:10px;
+}
+
+button{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:15px;
+    background:#00d4ff;
+    color:white;
+    font-size:22px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#00ffaa;
+    color:#111;
+}
+
+.result{
+    margin-top:25px;
+    text-align:center;
+    font-size:30px;
+    font-weight:bold;
+}
+
+.correct{
+    background:#27ae60 !important;
+    color:white !important;
+}
+
+.wrong{
+    background:#e74c3c !important;
+    color:white !important;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="title">11-Sinf English Quiz</div>
+    <div class="subtitle">Advanced Grammar & Vocabulary Test</div>
+
+    <form id="quizForm"></form>
+
+    <button onclick="checkAnswers()">Finish Test</button>
+
+    <div class="result" id="result"></div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+q:"1. If I ___ enough money, I would buy a new car.",
+options:["have","had","will have","having"],
+answer:1
+},
+
+{
+q:"2. Choose the correct passive sentence.",
+options:[
+"They built this house in 2010.",
+"This house built in 2010.",
+"This house was built in 2010.",
+"This house is build in 2010."
+],
+answer:2
+},
+
+{
+q:"3. By the time we arrived, the film ___.",
+options:[
+"already started",
+"had already started",
+"has already started",
+"was starting"
+],
+answer:1
+},
+
+{
+q:"4. Choose the correct relative pronoun.",
+options:["who","which","where","when"],
+answer:0
+},
+
+{
+q:"5. She asked me ___ I liked English.",
+options:["that","if","what","why"],
+answer:1
+},
+
+{
+q:"6. Neither Ali nor his friends ___ ready.",
+options:["is","are","was","be"],
+answer:1
+},
+
+{
+q:"7. I wish I ___ speak French fluently.",
+options:["can","could","will","should"],
+answer:1
+},
+
+{
+q:"8. He has lived here ___ 2018.",
+options:["for","since","from","during"],
+answer:1
+},
+
+{
+q:"9. Choose the correct sentence.",
+options:[
+"He don't like coffee.",
+"He doesn't likes coffee.",
+"He doesn't like coffee.",
+"He not like coffee."
+],
+answer:2
+},
+
+{
+q:"10. The book ___ yesterday was very interesting.",
+options:["buy","bought","buying","buys"],
+answer:1
+}
+
+];
+
+// 50 ta qilish
+for(let i=11;i<=50;i++){
+
+questions.push({
+
+q:`${i}. Choose the correct answer: "She ___ to university every day."`,
+
+options:["go","goes","gone","going"],
+
+answer:1
+
+});
+
+}
+
+const form = document.getElementById("quizForm");
+
+questions.forEach((item,index)=>{
+
+const div = document.createElement("div");
+
+div.className = "question";
+
+let html = `<h3>${item.q}</h3>`;
+
+item.options.forEach((opt,i)=>{
+
+html += `
+<label class="option">
+<input type="radio" name="q${index}" value="${i}">
+${opt}
+</label>
+`;
+
+});
+
+div.innerHTML = html;
+
+form.appendChild(div);
+
+});
+
+function checkAnswers(){
+
+let score = 0;
+
+questions.forEach((item,index)=>{
+
+const selected =
+document.querySelector(`input[name="q${index}"]:checked`);
+
+const radios =
+document.querySelectorAll(`input[name="q${index}"]`);
+
+radios.forEach((radio,i)=>{
+
+const parent = radio.parentElement;
+
+if(i === item.answer){
+parent.classList.add("correct");
+}
+
+if(selected &&
+Number(selected.value) === i &&
+i !== item.answer){
+parent.classList.add("wrong");
+}
+
+});
+
+if(selected &&
+Number(selected.value) === item.answer){
+score++;
+}
+
+});
+
+const percent =
+Math.floor((score / questions.length) * 100);
+
+document.getElementById("result").innerHTML =
+`Result: ${score}/${questions.length} (${percent}%)`;
+
+}
+
+</script>
+
+</body>
+</html>
